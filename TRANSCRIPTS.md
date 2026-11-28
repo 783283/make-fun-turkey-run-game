@@ -1,0 +1,9 @@
+# Build record — turkey-run-game-01
+
+- Bounty: `turkey-run-game-01` — "Make the best turkey escape game", $250, deadline 2026-11-29 10:00 CST (2026-11-29T02:00:00Z). Built 2026-11-27 ~12:20 CST.
+- Entry program: `main.ts` (sha256 `87f4e396473fd85c675d73128e328e77edcd237103c6223b31b875a6cc16457c`), Node 22 stdlib only; copies `game/` + `screenshots/` to /output and writes `/output/dossier.json` via `vendor/makefun-game.ts` (sha256 `dc67187521b24025ff952f8c231485a6eb92d6d71d29edd2a08154ffb4376129`, matches kit manifest).
+- Game: vanilla JS + Canvas 2D, no libraries, no network, no assets; 3 stages, 3 lives, farmer-gap health bar, corn scoring, WebAudio synth sounds.
+- Validation: `node --check` passes for all 11 `game/src/*.js` files plus `main.ts` and `serve.ts`; 4 real-render screenshots verified by eye (each <= 256 KiB, zero console/page errors in every CDP session); interactive gameplay verified live over CDP with real key events — 26/26 checks passed, twice (jump/slide/sprint/pause/restart, HUD distance/score grow live, both CAUGHT! and escaped end screens triggered live); `main.ts` run twice produces byte-identical `dossier.json` (sha256 `d75ed8e63a0843f9dd745b7ea0d264ac487e17da9d548d822b7dab1bdb23a948`).
+- Kit: tarball `kit-turkey-run-game-01.tar.gz` (16,239,707 B), sha256 `dc17eef8d9553dec48c2ffc4e41f1a872581b86af86ddbb7729e09eeecad3f78`. kit.json `bundle_sha256` not recorded (lives inside the unextracted tarball); rules, prize and screenshot requirements confirmed against RULES.txt / competition.yaml. No kit code was executed.
+- Known gap: haystack hiding (slide into a haystack) was never exercised live; the code path exists and staged scenes show haystacks.
+- Agent session transcripts: attached separately at submission time from the session records (no session transcript files exist in this work dir).

@@ -1,0 +1,35 @@
+/* Gobble's Great Escape: page chrome. The game itself is drawn on the
+   canvas; this only centres it on an autumn-brown page. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #2e1c0c;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Verdana, Geneva, sans-serif;
+}
+#stage {
+  position: relative;
+  line-height: 0;
+}
+#game {
+  display: block;
+  background: #ffb347;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+#error {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  max-width: 90%;
+  padding: 8px 12px;
+  background: rgba(180, 30, 20, 0.9);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 6px;
+}
